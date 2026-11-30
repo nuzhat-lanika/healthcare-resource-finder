@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update Clinic - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Update Clinic</h2>
+<p>Enter the record ID(s) and the new values to update. (Administrators only, except updating your own account.)</p>
+<form data-api="/api/clinics/{ClinicID}" data-method="PUT">
+<fieldset>
+<legend>Clinic Information</legend>
+<table class="form">
+<tr><td><label for="ClinicID">Clinic ID:</label></td><td><input type="number" id="ClinicID" name="ClinicID" min="1" step="1" required></td></tr>
+<tr><td><label for="Name">Clinic Name:</label></td><td><input type="text" id="Name" name="Name" size="35" maxlength="100" required></td></tr>
+<tr><td><label for="Address">Address:</label></td><td><input type="text" id="Address" name="Address" size="35" maxlength="150" required></td></tr>
+<tr><td><label for="City">City:</label></td><td><input type="text" id="City" name="City" size="35" maxlength="50" required></td></tr>
+<tr><td><label for="State">State:</label></td><td><input type="text" id="State" name="State" size="3" maxlength="2" required></td></tr>
+<tr><td><label for="ZipCode">ZIP Code:</label></td><td><input type="text" id="ZipCode" name="ZipCode" size="35" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" required></td></tr>
+<tr><td><label for="Phone">Phone:</label></td><td><input type="tel" id="Phone" name="Phone" maxlength="20" placeholder="214-555-0100"></td></tr>
+<tr><td><label for="Website">Website:</label></td><td><input type="url" id="Website" name="Website" size="40" maxlength="255" placeholder="https://"></td></tr>
+<tr><td></td><td><input type="submit" value="Update Clinic"> <input type="reset" value="Clear"></td></tr>
+</table>
+</fieldset>
+</form>
+
+<p><a href="admin_dashboard.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+<script src="js/update_clinic.js"></script>
+
+</body>
+</html>

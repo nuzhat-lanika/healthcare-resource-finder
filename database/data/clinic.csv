@@ -1,0 +1,11 @@
+ClinicID,Name,Address,City,State,ZipCode,Phone,Website
+1,Northside Community Clinic,1200 Cedar Avenue,Dallas,TX,75001,972-555-1001,https://clinic1.example.org
+2,Garland Family Health Center,241 Oak Street,Garland,TX,75002,972-555-1002,https://clinic2.example.org
+3,Richardson Valley Clinic,320 Maple Drive,Richardson,TX,75003,972-555-1003,https://clinic3.example.org
+4,Plano Community Clinic,415 Willow Lane,Plano,TX,75004,972-555-1004,https://clinic4.example.org
+5,East Dallas Health Center,560 Pine Road,Dallas,TX,75005,972-555-1005,https://clinic5.example.org
+6,Lakeview Medical Clinic,625 Birch Street,Garland,TX,75006,972-555-1006,https://clinic6.example.org
+7,Central Richardson Clinic,710 Elm Avenue,Richardson,TX,75007,972-555-1007,https://clinic7.example.org
+8,West Plano Family Clinic,845 Aspen Court,Plano,TX,75008,972-555-1008,https://clinic8.example.org
+9,South Dallas Health Clinic,930 Spruce Boulevard,Dallas,TX,75009,972-555-1009,https://clinic9.example.org
+10,Garland Neighborhood Clinic,1015 Poplar Street,Garland,TX,75010,972-555-1010,https://clinic10.example.org

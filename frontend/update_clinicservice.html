@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update ClinicService - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Update ClinicService</h2>
+<p>Enter the record ID(s) and the new values to update. (Administrators only, except updating your own account.)</p>
+<form data-api="/api/clinic-services" data-method="PUT">
+<fieldset>
+<legend>ClinicService Information</legend>
+<table class="form">
+<tr><td><label for="ClinicID">Current Clinic ID:</label></td><td><input type="number" id="ClinicID" name="ClinicID" min="1" step="1" required></td></tr>
+<tr><td><label for="ServiceID">Current Service ID:</label></td><td><input type="number" id="ServiceID" name="ServiceID" min="1" step="1" required></td></tr>
+<tr><td><label for="NewClinicID">New Clinic ID:</label></td><td><input type="number" id="NewClinicID" name="NewClinicID" min="1" step="1" required></td></tr>
+<tr><td><label for="NewServiceID">New Service ID:</label></td><td><input type="number" id="NewServiceID" name="NewServiceID" min="1" step="1" required></td></tr>
+<tr><td></td><td><input type="submit" value="Update ClinicService"> <input type="reset" value="Clear"></td></tr>
+</table>
+</fieldset>
+</form>
+
+<p><a href="admin_dashboard.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+
+</body>
+</html>

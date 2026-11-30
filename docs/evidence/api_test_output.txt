@@ -1,0 +1,94 @@
+PASS  Register new user
+PASS  Duplicate email rejected (409)
+PASS  Password mismatch rejected
+PASS  Short password rejected
+PASS  Invalid email rejected
+PASS  Register with IsAdmin=1 does NOT create admin
+PASS  Sneaky registrant is not admin
+PASS  Login valid (new user)
+PASS  Login wrong password -> 401
+PASS  Login unknown email -> 401
+PASS  Login SQL-injection string in Email -> 401
+PASS  /me shows logged-in user
+PASS  Logout
+PASS  /me after logout is null
+PASS  Missing X-Requested-With header rejected
+PASS  Admin login (seeded user1)
+PASS  Anonymous GET /api/users -> 401
+PASS  Regular user GET /api/users -> 403
+PASS  Regular user POST /api/clinics -> 403
+PASS  Regular user DELETE /api/clinics/1 -> 403
+PASS  Regular user POST /api/services -> 403
+PASS  Regular user cannot make themselves admin
+PASS  ...and is still not admin
+PASS  Regular user cannot update another user
+PASS  Create service
+PASS  Service appears in list
+PASS  Update service
+PASS  Update visible
+PASS  Service name required
+PASS  Create clinic with 2 services (transaction)
+PASS  Clinic has both services in ClinicService
+PASS  State stored upper-case
+PASS  Bad ZIP rejected
+PASS  Update clinic
+PASS  Clinic update visible
+PASS  Update missing clinic -> 404
+PASS  Link existing pair again -> 409
+PASS  Link to missing service -> 400
+PASS  Link another service
+PASS  Update link (service 2 -> 3)
+PASS  Delete link
+PASS  Delete missing link -> 404
+PASS  Add eligibility rule #1
+PASS  Add eligibility rule #2 (next id per clinic)
+PASS  Min > Max rejected
+PASS  Eligibility for missing clinic -> 400
+PASS  Update eligibility
+PASS  Eligibility update visible
+PASS  Blank income stored as NULL
+PASS  Delete eligibility #2
+PASS  Delete eligibility again -> 404
+PASS  No criteria returns all clinics
+PASS  City=Plano returns only Plano
+PASS  ZIP filter
+PASS  Service filter (Dental Care) matches ClinicService rows
+PASS  Complete criteria -> clinic 1
+PASS  Uninsured $25k matches Dallas clinics (3)
+PASS  Uninsured $60k matches nothing (needs insurance)
+PASS  Medicaid $60k matches Dallas (insurance-required rule)
+PASS  No matching results -> empty list
+PASS  Result includes services + eligibility
+PASS  Search injection string in City returns nothing, no error
+PASS  Bad ZIP in search -> 400
+PASS  New clinic appears in search (DB change reflected)
+PASS  Anonymous cannot list saved
+PASS  Save clinic (user2)
+PASS  Save same clinic twice -> 409
+PASS  Save nonexistent clinic -> 400
+PASS  Body UserID is ignored (still saves for session user)
+PASS  user2 sees own saved clinics
+PASS  user3 does not see user2's saves
+PASS  user3 cannot remove user2's saved clinic
+PASS  user2 removes own saved clinic
+PASS  Remove again -> 404
+PASS  Admin adds user
+PASS  User list never exposes password hashes
+PASS  Admin updates user
+PASS  User updates own profile + password
+PASS  Cannot delete last admin
+PASS  Admin deletes user
+PASS  Delete clinic cascades
+PASS  Deleted clinic gone from detail
+PASS  Cascade removed user2's saved row for that clinic
+PASS  Delete test service
+PASS  Anonymous /users/me -> 401
+PASS  User sees own profile (no password field)
+PASS  Admin profile shows IsAdmin
+PASS  Anonymous cannot view reports -> 401
+PASS  Regular user cannot view reports -> 403
+PASS  Admin gets all 6 reports
+PASS  Report: clinics per city totals to clinic count
+PASS  Report: every seeded clinic offers 3 services
+
+92 passed, 0 failed

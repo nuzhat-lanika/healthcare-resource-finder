@@ -1,0 +1,11 @@
+UserID,Name,Email,Password,InsuranceStatus,IncomeLevel,IsAdmin
+1,Sample User 1,user1@example.com,DEMO_NOT_A_REAL_PASSWORD,Insured,21500,1
+2,Sample User 2,user2@example.com,DEMO_NOT_A_REAL_PASSWORD,Uninsured,25000,0
+3,Sample User 3,user3@example.com,DEMO_NOT_A_REAL_PASSWORD,Insured,28500,0
+4,Sample User 4,user4@example.com,DEMO_NOT_A_REAL_PASSWORD,Uninsured,32000,0
+5,Sample User 5,user5@example.com,DEMO_NOT_A_REAL_PASSWORD,Insured,35500,0
+6,Sample User 6,user6@example.com,DEMO_NOT_A_REAL_PASSWORD,Uninsured,39000,0
+7,Sample User 7,user7@example.com,DEMO_NOT_A_REAL_PASSWORD,Insured,42500,0
+8,Sample User 8,user8@example.com,DEMO_NOT_A_REAL_PASSWORD,Uninsured,46000,0
+9,Sample User 9,user9@example.com,DEMO_NOT_A_REAL_PASSWORD,Insured,49500,0
+10,Sample User 10,user10@example.com,DEMO_NOT_A_REAL_PASSWORD,Uninsured,53000,0

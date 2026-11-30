@@ -1,0 +1,81 @@
+################ vulnerable_login.php ################
+=== Normal login: EID=EID5002 Password=paswd345
+SELECT Name, Salary, SSN
+        FROM employee
+        WHERE eid= 'EID5002' and password='paswd345'
+--- RESULT ---
+Name: Charlie -- Salary: 70000 -- SSN: 900-00-5002
+
+(1 row(s) returned)
+
+=== Example 1: EID=EID5002'# Password=xyz
+SELECT Name, Salary, SSN
+        FROM employee
+        WHERE eid= 'EID5002'#' and password='xyz'
+--- RESULT ---
+Name: Charlie -- Salary: 70000 -- SSN: 900-00-5002
+
+(1 row(s) returned)
+
+=== Example 2: EID=a' OR 1 = 1 # Password=xyz
+SELECT Name, Salary, SSN
+        FROM employee
+        WHERE eid= 'a' OR 1 = 1 #' and password='xyz'
+--- RESULT ---
+Name: Alice -- Salary: 80000 -- SSN: 900-00-5000
+Name: Bob -- Salary: 60000 -- SSN: 900-00-5001
+Name: Charlie -- Salary: 70000 -- SSN: 900-00-5002
+Name: Dana -- Salary: 65000 -- SSN: 900-00-5003
+Name: Evan -- Salary: 90000 -- SSN: 900-00-5004
+
+(5 row(s) returned)
+
+=== Wrong password, no injection: EID=EID5002 Password=xyz
+SELECT Name, Salary, SSN
+        FROM employee
+        WHERE eid= 'EID5002' and password='xyz'
+--- RESULT ---
+(0 row(s) returned)
+
+################ prepared_login.php ################
+=== Normal login: EID=EID5002 Password=paswd345
+(2) prepare(): template sent to database (not executed yet)
+(3) bind_param("ss", $eid, $pwd): input bound as data
+(4) execute()
+
+Name: Charlie -- Salary: 70000 -- SSN: 900-00-5002
+
+(1 row(s) returned)
+--- RESULT ---
+
+
+=== Example 1: EID=EID5002'# Password=xyz
+(2) prepare(): template sent to database (not executed yet)
+(3) bind_param("ss", $eid, $pwd): input bound as data
+(4) execute()
+
+
+(0 row(s) returned)
+--- RESULT ---
+
+
+=== Example 2: EID=a' OR 1 = 1 # Password=xyz
+(2) prepare(): template sent to database (not executed yet)
+(3) bind_param("ss", $eid, $pwd): input bound as data
+(4) execute()
+
+
+(0 row(s) returned)
+--- RESULT ---
+
+
+=== Wrong password, no injection: EID=EID5002 Password=xyz
+(2) prepare(): template sent to database (not executed yet)
+(3) bind_param("ss", $eid, $pwd): input bound as data
+(4) execute()
+
+
+(0 row(s) returned)
+--- RESULT ---
+
+

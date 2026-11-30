@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Login</h2>
+<form data-api="/api/auth/login" data-method="POST" data-redirect="dashboard.html">
+<fieldset>
+<legend>Account</legend>
+<table class="form">
+<tr><td><label for="Email">Email:</label></td><td><input type="email" id="Email" name="Email" size="35" maxlength="100" required></td></tr>
+<tr><td><label for="Password">Password:</label></td><td><input type="password" id="Password" name="Password" size="35" required></td></tr>
+<tr><td></td><td><input type="submit" value="Login"></td></tr>
+</table>
+</fieldset>
+</form>
+<p>No account? <a href="register.html">Register here</a>.</p>
+<p><a href="index.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+
+</body>
+</html>

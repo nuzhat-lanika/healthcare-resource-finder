@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update Service - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Update Service</h2>
+<p>Enter the record ID(s) and the new values to update. (Administrators only, except updating your own account.)</p>
+<form data-api="/api/services/{ServiceID}" data-method="PUT">
+<fieldset>
+<legend>Service Information</legend>
+<table class="form">
+<tr><td><label for="ServiceID">Service ID:</label></td><td><input type="number" id="ServiceID" name="ServiceID" min="1" step="1" required></td></tr>
+<tr><td><label for="ServiceName">Service Name:</label></td><td><input type="text" id="ServiceName" name="ServiceName" size="35" maxlength="100" required></td></tr>
+<tr><td><label for="Description">Description:</label></td><td><textarea id="Description" name="Description" rows="3" cols="40"></textarea></td></tr>
+<tr><td></td><td><input type="submit" value="Update Service"> <input type="reset" value="Clear"></td></tr>
+</table>
+</fieldset>
+</form>
+
+<p><a href="admin_dashboard.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+
+</body>
+</html>

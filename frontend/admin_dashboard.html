@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Administrator Dashboard</h2>
+<div id="dash">
+
+<div class="panel"><h3>My information</h3><table class="form" id="profile"></table></div>
+
+<div class="panel">
+<h3>Clinic management</h3>
+<p><a class="btn" href="insert_clinic.html">+ Add a clinic</a></p>
+<form id="clinicFilter">
+<fieldset>
+<legend>Find a clinic to update or remove</legend>
+<label for="q">Name, city or ZIP:</label>
+<input type="text" id="q" name="q" size="30" placeholder="e.g. Plano">
+<input type="submit" value="Search"> <input type="button" id="showAll" value="Show all">
+</fieldset>
+</form>
+<div id="clinics"></div>
+</div>
+
+<div class="panel">
+<h3>Other administration</h3>
+<table class="form"><tr>
+<td style="text-align:left"><b>Add</b><ul class="dash-links"><li><a href="insert_service.html">Service</a></li><li><a href="insert_eligibility.html">Eligibility rule</a></li><li><a href="insert_clinic_service.html">Link service to clinic</a></li><li><a href="insert_user.html">User</a></li></ul></td>
+<td style="text-align:left"><b>Update</b><ul class="dash-links"><li><a href="update_service.html">Service</a></li><li><a href="update_eligibility.html">Eligibility</a></li><li><a href="update_clinicservice.html">Clinic-service link</a></li><li><a href="update_user.html">User</a></li></ul></td>
+<td style="text-align:left"><b>Remove</b><ul class="dash-links"><li><a href="delete_service.html">Service</a></li><li><a href="delete_eligibility.html">Eligibility</a></li><li><a href="delete_clinicservice.html">Clinic-service link</a></li><li><a href="delete_savedclinic.html">Saved clinic</a></li><li><a href="delete_user.html">User</a></li></ul></td>
+<td style="text-align:left"><b>Reports</b><ul class="dash-links"><li><a href="reports.html">View reports</a></li></ul></td>
+</tr></table>
+</div>
+
+<h3>Services</h3><div id="services"></div>
+<h3>Eligibility rules</h3><div id="eligibility"></div>
+<h3>Clinic-service links</h3><div id="links"></div>
+<h3>Users</h3><div id="users"></div>
+</div>
+</main>
+<script src="js/app.js"></script>
+<script src="js/admin_dashboard.js"></script>
+</body>
+</html>

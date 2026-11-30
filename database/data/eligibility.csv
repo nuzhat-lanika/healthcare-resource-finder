@@ -1,0 +1,21 @@
+ClinicID,EligibilityID,InsuranceRequired,MinIncome,MaxIncome,EligibilityNotes
+1,1,0,0,50000,Sliding-scale eligibility based on income
+1,2,1,50000.01,150000,Insurance required for this eligibility option
+2,1,0,0,50000,Sliding-scale eligibility based on income
+2,2,1,50000.01,150000,Insurance required for this eligibility option
+3,1,0,0,50000,Sliding-scale eligibility based on income
+3,2,1,50000.01,150000,Insurance required for this eligibility option
+4,1,0,0,50000,Sliding-scale eligibility based on income
+4,2,1,50000.01,150000,Insurance required for this eligibility option
+5,1,0,0,50000,Sliding-scale eligibility based on income
+5,2,1,50000.01,150000,Insurance required for this eligibility option
+6,1,0,0,50000,Sliding-scale eligibility based on income
+6,2,1,50000.01,150000,Insurance required for this eligibility option
+7,1,0,0,50000,Sliding-scale eligibility based on income
+7,2,1,50000.01,150000,Insurance required for this eligibility option
+8,1,0,0,50000,Sliding-scale eligibility based on income
+8,2,1,50000.01,150000,Insurance required for this eligibility option
+9,1,0,0,50000,Sliding-scale eligibility based on income
+9,2,1,50000.01,150000,Insurance required for this eligibility option
+10,1,0,0,50000,Sliding-scale eligibility based on income
+10,2,1,50000.01,150000,Insurance required for this eligibility option

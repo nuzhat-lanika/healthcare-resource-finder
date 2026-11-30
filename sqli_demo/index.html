@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SQL Injection Demo - Healthcare Resource Finder</title>
+<style>
+ body{font-family:Georgia,serif;max-width:900px;margin:20px auto;padding:0 16px}
+ .banner{background:#fff3cd;border:2px solid #c79100;padding:10px;margin-bottom:16px}
+ .box{border:1px solid #999;padding:10px 16px;margin:14px 0}
+ .vuln{border-color:#b00020} .safe{border-color:#1b6e2d}
+ code{background:#eee;padding:1px 4px}
+</style>
+</head>
+<body>
+<div class="banner"><b>DEMONSTRATION ONLY.</b> This page uses an isolated database (<code>sqli_demo</code>) with synthetic
+employee records. It is not connected to the Healthcare Resource Finder data. Run it on localhost only.</div>
+<h2>SQL Injection Demonstration (following the lecture slides)</h2>
+<p>Both forms below have the same fields and query the same table. Try the same inputs in each:</p>
+<ul>
+ <li>Example 1 &ndash; EID: <code>EID5002'#</code> &nbsp; Password: <code>xyz</code></li>
+ <li>Example 2 &ndash; EID: <code>a' OR 1 = 1 #</code> &nbsp; Password: <code>xyz</code></li>
+ <li>Normal login &ndash; EID: <code>EID5002</code> &nbsp; Password: <code>paswd345</code></li>
+</ul>
+
+<div class="box vuln">
+<h3>Part A &ndash; VULNERABLE (string concatenation)</h3>
+<form action="vulnerable_login.php" method="post">
+ <table>
+  <tr><td>EID</td><td><input type="text" name="EID" size="30"></td></tr>
+  <tr><td>Password</td><td><input type="text" name="Password" size="30"></td></tr>
+  <tr><td></td><td><input type="submit" value="Submit"></td></tr>
+ </table>
+</form>
+</div>
+
+<div class="box safe">
+<h3>Part B &ndash; PROTECTED (prepared statement with ? placeholders)</h3>
+<form action="prepared_login.php" method="post">
+ <table>
+  <tr><td>EID</td><td><input type="text" name="EID" size="30"></td></tr>
+  <tr><td>Password</td><td><input type="text" name="Password" size="30"></td></tr>
+  <tr><td></td><td><input type="submit" value="Submit"></td></tr>
+ </table>
+</form>
+</div>
+</body>
+</html>

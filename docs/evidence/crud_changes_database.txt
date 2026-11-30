@@ -1,0 +1,43 @@
+BEFORE:
++---------+
+| clinics |
++---------+
+|      10 |
++---------+
+CREATE (API) ->
+{"message":"Clinic added (ID 14) with 2 service(s).","ClinicID":14}
+MySQL now shows:
++----------+--------------+--------+
+| ClinicID | Name         | City   |
++----------+--------------+--------+
+|       14 | Proof Clinic | Irving |
++----------+--------------+--------+
++----------+-----------+
+| ClinicID | ServiceID |
++----------+-----------+
+|       14 |         1 |
+|       14 |         3 |
++----------+-----------+
+UPDATE (API) ->
+{"message":"Clinic updated."}
+MySQL now shows:
++----------+----------------------+--------------+
+| ClinicID | Name                 | Phone        |
++----------+----------------------+--------------+
+|       14 | Proof Clinic RENAMED | 972-555-0000 |
++----------+----------------------+--------------+
+READ (what a visitor's search returns) ->
+[('Proof Clinic RENAMED', ['Dental Care', 'Primary Care'])]
+DELETE (API) ->
+{"message":"Clinic deleted along with its eligibility, service links and saved entries."}
+MySQL now shows:
++---------------+
+| clinics_after |
++---------------+
+|            10 |
++---------------+
++----------------------+
+| orphan_service_links |
++----------------------+
+|                    0 |
++----------------------+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link a Service to a Clinic - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Link a Service to a Clinic</h2>
+
+<form data-api="/api/clinic-services" data-method="POST">
+<fieldset>
+<legend>Clinic Service</legend>
+<table class="form">
+<tr><td><label for="ClinicID">Clinic:</label></td><td><select id="ClinicID" name="ClinicID" data-load="clinics" required><option value="">-- Select Clinic --</option></select></td></tr>
+<tr><td><label for="ServiceID">Service:</label></td><td><select id="ServiceID" name="ServiceID" data-load="services" required><option value="">-- Select Service --</option></select></td></tr>
+<tr><td></td><td><input type="submit" value="Link Service"> <input type="reset" value="Clear"></td></tr>
+</table>
+</fieldset>
+</form>
+
+<p><a href="admin_dashboard.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+
+</body>
+</html>

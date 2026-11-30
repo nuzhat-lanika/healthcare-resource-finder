@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save a Clinic - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Save a Clinic</h2>
+<form data-api="/api/saved-clinics" data-method="POST" data-redirect="saved_clinics.html">
+<fieldset>
+<legend>Save to My Clinics</legend>
+<table class="form">
+<tr><td>Clinic:</td><td><input type="hidden" id="ClinicID" name="ClinicID" value=""><b id="clinicName">Loading&hellip;</b></td></tr>
+<tr><td></td><td><input type="submit" value="Save Clinic"> <a href="search_results.html">Cancel</a></td></tr>
+</table>
+</fieldset>
+</form>
+<p><a href="search_results.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+<script src="js/save_clinic.js"></script>
+</body>
+</html>

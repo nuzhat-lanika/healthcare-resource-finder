@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Clinics - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Find Healthcare Clinics</h2>
+<p>Enter your location and healthcare needs to find clinics near you. Every field is optional.</p>
+<form action="search_results.html" method="get">
+<fieldset>
+<legend>Search Criteria</legend>
+<table class="form">
+<tr><td><label for="City">City:</label></td><td><input type="text" id="City" name="City" size="35" maxlength="50"></td></tr>
+<tr><td><label for="State">State:</label></td><td><input type="text" id="State" name="State" size="10" maxlength="2" value="TX"></td></tr>
+<tr><td><label for="ZipCode">ZIP Code:</label></td><td><input type="text" id="ZipCode" name="ZipCode" size="12" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?"></td></tr>
+<tr><td><label for="ServiceID">Service Needed:</label></td><td><select id="ServiceID" name="ServiceID" data-load="services"><option value="">-- Any Service --</option></select></td></tr>
+<tr><td><label for="InsuranceStatus">Insurance Status:</label></td><td><select id="InsuranceStatus" name="InsuranceStatus"><option value="">-- Select --</option><option value="Uninsured">Uninsured</option><option value="Underinsured">Underinsured</option><option value="Insured">Insured</option><option value="Medicaid">Medicaid</option><option value="Medicare">Medicare</option><option value="CHIP">CHIP</option><option value="Private Insurance">Private Insurance</option></select></td></tr>
+<tr><td><label for="IncomeLevel">Annual Income ($):</label></td><td><input type="number" id="IncomeLevel" name="IncomeLevel" min="0" step="0.01"></td></tr>
+<tr><td></td><td><input type="submit" value="Search Clinics"> <input type="reset" value="Clear"></td></tr>
+</table>
+</fieldset>
+</form>
+<p><a href="index.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+
+</body>
+</html>

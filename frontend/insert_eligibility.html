@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Eligibility Requirement - Healthcare Resource Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h2>Add Eligibility Requirement</h2>
+
+<form data-api="/api/eligibility" data-method="POST">
+<fieldset>
+<legend>Eligibility Information</legend>
+<table class="form">
+<tr><td><label for="ClinicID">Clinic:</label></td><td><select id="ClinicID" name="ClinicID" data-load="clinics" required><option value="">-- Select Clinic --</option></select></td></tr>
+<tr><td><label for="InsuranceRequiredYes">Insurance Required?</label></td><td><input type="radio" id="InsuranceRequiredYes" name="InsuranceRequired" value="1" required> Yes <input type="radio" id="InsuranceRequiredNo" name="InsuranceRequired" value="0"> No</td></tr>
+<tr><td><label for="MinIncome">Minimum Income ($):</label></td><td><input type="number" id="MinIncome" name="MinIncome" min="0" step="0.01"><br><small>Leave blank if not applicable</small></td></tr>
+<tr><td><label for="MaxIncome">Maximum Income ($):</label></td><td><input type="number" id="MaxIncome" name="MaxIncome" min="0" step="0.01"><br><small>Leave blank if not applicable</small></td></tr>
+<tr><td><label for="EligibilityNotes">Eligibility Notes:</label></td><td><textarea id="EligibilityNotes" name="EligibilityNotes" rows="4" cols="40"></textarea><br><small>Optional</small></td></tr>
+<tr><td></td><td><input type="submit" value="Add Eligibility"> <input type="reset" value="Clear"></td></tr>
+</table>
+</fieldset>
+</form>
+
+<p><a href="admin_dashboard.html">&larr; Back</a></p>
+</main>
+<script src="js/app.js"></script>
+
+</body>
+</html>
