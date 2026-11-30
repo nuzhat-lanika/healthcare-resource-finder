@@ -30,8 +30,14 @@ cp .env.example .env            # then edit: DB_PASSWORD, SESSION_SECRET
 
 cd database
 mysql --local-infile=1 -u root -p < create.sql   # !! INITIAL SETUP ONLY - DROPS and recreates healthcare_finder
+OR Get-Content create.sql | mysql --local-infile=1 -u root -p   #Windows powershell
+
 mysql --local-infile=1 -u root -p < load.sql     # loads data/*.csv (run once, from the database/ folder)
+OR Get-Content load.sql | mysql --local-infile=1 -u root -p #Windows powershell
+
 mysql -u root -p < grants.sql                    # least-privilege 'hrf_app' account (edit its password to match .env)
+OR Get-Content grants.sql | mysql -u root -p #Windows Powershell
+
 cd ..
 npm run seed-passwords          # gives the seeded demo users a real bcrypt password hash
 npm start                       # http://localhost:3000
